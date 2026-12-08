@@ -1,10 +1,7 @@
 use std::collections::{HashMap, HashSet, hash_map::Entry};
 use std::mem::take;
 
-pub fn solve(input: &String) -> (i64, i64) {
-    let mut silver: i64 = 0;
-    let mut gold: i64 = 0;
-
+pub fn solve(input: &String) -> (String, String) {
     let length = input.len();
     let string_input = input.to_string();
     let bytes = string_input.as_bytes();
@@ -390,13 +387,10 @@ pub fn solve(input: &String) -> (i64, i64) {
         }
     }
 
-    //silver lol
-    println!("{:?}", coordinate_map.get("SHOVEL"));
-
-    //gold lol
-    println!("{:?}", coordinate_map.get("X"));
-
-    (silver, gold)
+    (
+        format!("{:?}", coordinate_map.get("SHOVEL").unwrap()),
+        format!("{:?}", coordinate_map.get("X").unwrap()),
+    )
 }
 
 fn decrement_maps(base: &String, queue: &mut MinQueue) {
